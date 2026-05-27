@@ -10,20 +10,20 @@ pipeline {
   } // EndPipOptions
   stages {
     stage('Clean Workspace') {
-        steps {
-            cleanWs()
-        } // EndStepsCleanWS
+      steps {
+        cleanWs()
+      } // EndStepsCleanWS
     } // EndStageCleanWS
     stage('Clone Project') {
-        steps {
-            checkout scm
-        } // EndStepsCloneProject
+      steps {
+        checkout scm
+      } // EndStepsCloneProject
     } // EndStageCloneProject
     stage('SETUP-Infrastructure') {
-        steps {
-            sh 'chmod +x -R $SCRIPTS_FOLDER'
-            sh '$SCRIPTS_FOLDER/coilifecycles/coi-setup.sh'
-        } // EndStepsSETUPINF
+      steps {
+        sh 'chmod +x -R $SCRIPTS_FOLDER'
+        sh '$SCRIPTS_FOLDER/coilifecycles/coi-setup.sh'
+      } // EndStepsSETUPINF
     } // EndStageSETUPInf
     stage('Stage 0') {
       failFast false
@@ -184,18 +184,28 @@ pipeline {
         }// EndStagetjobp
       } // End Parallel
     } // End Stage
-stage('TEARDOWN-Infrastructure') {
-      failFast false
+    stage('TEARDOWN-Infrastructure') {
       steps {
-          sh '$SCRIPTS_FOLDER/coilifecycles/coi-teardown.sh'
+        sh '$SCRIPTS_FOLDER/coilifecycles/coi-teardown.sh'
       } // EndStepsTearDownInf
-} // EndStageTearDown
-} // EndStagesPipeline
-post {
+    } // EndStageTearDown
+    stage('Usage-Profile') {
+      steps {
+        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+          sh '$SCRIPTS_FOLDER/generateusageprofile.sh'
+        }
+      } // EndStepsUsageProfile
+    } // EndStageUsageProfile
+  } // EndStagesPipeline
+  post {
     always {
-        archiveArtifacts artifacts: 'artifacts/*.csv', onlyIfSuccessful: true
-        archiveArtifacts artifacts: 'target/testlogs/**/*.*', onlyIfSuccessful: false
-        archiveArtifacts artifacts: 'target/containerlogs/**/*.*', onlyIfSuccessful: false
+      catchError(buildResult: 'SUCCESS', stageResult: 'SUCCESS') {
+        sh '$SCRIPTS_FOLDER/collectdebug.sh'
+      }
+      archiveArtifacts artifacts: 'artifacts/*.csv', onlyIfSuccessful: true
+      archiveArtifacts artifacts: 'artifacts/usageprofile.html', allowEmptyArchive: true
+      publishHTML(target: [reportDir: 'target/usageprofile-report', reportFiles: 'usageprofile.html', reportName: 'RETORCH Usage Profile', keepAll: true, alwaysLinkToLastBuild: true, allowMissing: true])
+      archiveArtifacts artifacts: 'artifacts/debug/**/*.*', onlyIfSuccessful: false
     }// EndAlways
-} // EndPostActions
+  } // EndPostActions
 } // EndPipeline
