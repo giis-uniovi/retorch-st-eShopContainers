@@ -1,6 +1,4 @@
 #!/bin/bash
-# Copyright (c) Software Engineering Research Group (GIIS), University of Oviedo.
-# All intellectual property rights on this file belong to GIIS.
 # The coi-teardown.sh script provides all the necessary commands to tear-down the infrastructure after executing
 # the TJobs. It performs cleaning actions, like remove all the containers and docker volumes, but also ends, collects
 # and creates file with the different TJob and COI lifecycles using the savetjoblifecycledata.sh script.
@@ -55,6 +53,7 @@ fi
 
 "$SCRIPTS_FOLDER/printLog.sh" "DEBUG" "COI-tear-down" "End executing custom commands"
 # END Custom COI tear-down commands
+"$SCRIPTS_FOLDER/resourcemonitor.sh" stopbrowsers
 "$SCRIPTS_FOLDER/printLog.sh" "DEBUG" "COI-tear-down" "Teardown process completed successfully."
 
 COITEARDOWNEND="$(date +%s%3N)"

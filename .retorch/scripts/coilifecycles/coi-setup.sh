@@ -1,6 +1,4 @@
 #!/bin/bash
-# Copyright (c) Software Engineering Research Group (GIIS), University of Oviedo.
-# All intellectual property rights on this file belong to GIIS.
 # The coi-setup.sh script provides all the necessary commands to set up the infrastructure before executing
 # the TJobs. It performs debugging actions, such as outputting the kernel, library, and Docker versions.
 # Anything specific to the SUT or to its test infrastructure (for example checking that the Selenium containers are
@@ -31,6 +29,7 @@ os_version=$(cat /etc/os-release | grep PRETTY_NAME | cut -d '"' -f 2)
 mkdir -p "$WORKSPACE/retorchcostestimationdata/exec$BUILD_NUMBER"
 mkdir -p "$WORKSPACE/artifacts"
 mkdir -p "$SUT_LOCATION/tmp"
+"$SCRIPTS_FOLDER/resourcemonitor.sh" startbrowsers
 
 # START Custom COI commands
 "$SCRIPTS_FOLDER/printLog.sh" "DEBUG" "COI-set-up" "Start executing custom commands"
