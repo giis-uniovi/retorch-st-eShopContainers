@@ -35,7 +35,7 @@ services:
 
   basketdata:
     container_name: basketdata_${TJOB_NAME:-default}
-    image: redis:alpine
+    image: redis:8.8.4-alpine
     volumes:
       - eshop-basketdata:/data
     networks:
@@ -43,7 +43,7 @@ services:
 
   rabbitmq:
     container_name: rabbitmq_${TJOB_NAME:-default}
-    image: rabbitmq:3-management-alpine
+    image: rabbitmq:3.13.7-management-alpine
     networks:
       - jenkins_network
 
