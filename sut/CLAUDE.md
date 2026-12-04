@@ -19,7 +19,7 @@ E2E test suite for the [eShopOnContainers](https://github.com/dotnet-architectur
 | ORM | EF Core 10.0.9 |
 | BFF / gateway | YARP 2.3.0; Envoy `v1.11.1` |
 | gRPC | Grpc.AspNetCore 2.51.0 |
-| SPA | **Angular 21 LTS** (21.2.x), Node 22 (`node:22-bullseye`), TypeScript ~5.9, ng-bootstrap 20 (pinned) |
+| SPA | **Angular 21 LTS** (21.2.x), Node 26 (`node:26-bookworm`), TypeScript ~5.9, ng-bootstrap 20 (pinned) |
 | Messaging | RabbitMQ 3 (`rabbitmq:3-management-alpine`); `RabbitMQ.Client` 7.2.1 (async `IChannel` API) + `AspNetCore.HealthChecks.*` 9.0.0 |
 | Data | SQL Server 2019, MongoDB 8, Redis (alpine) |
 | Logging | Seq (`datalust/seq:2025.2`) |

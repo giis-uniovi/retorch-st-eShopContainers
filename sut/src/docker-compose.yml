@@ -440,7 +440,7 @@ services:
       context: .
       dockerfile: Web/WebSPA/Dockerfile
       args:
-        NODE_IMAGE: ${NODE_IMAGE:-node:22-bullseye}
+        NODE_IMAGE: ${NODE_IMAGE:-node:26-bookworm}
     depends_on:
       - webshoppingagg
     environment:
