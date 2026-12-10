@@ -27,7 +27,7 @@ services:
 
   nosqldata:
     container_name: nosqldata_${TJOB_NAME:-default}
-    image: mongo:8.2.5-noble
+    image: mongo:8.3.17-noble
     volumes:
       - eshop-nosqldata:/data/db
     networks:
@@ -35,7 +35,7 @@ services:
 
   basketdata:
     container_name: basketdata_${TJOB_NAME:-default}
-    image: redis:8.8.4-alpine
+    image: redis:8.12.0-alpine
     volumes:
       - eshop-basketdata:/data
     networks:
