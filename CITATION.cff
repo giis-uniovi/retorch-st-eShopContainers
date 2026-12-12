@@ -1,0 +1,83 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata. The system under test (sut/) has its own citation file for the original eShopContainers project."
+title: "RETORCH eShopContainers demonstrator"
+type: software
+abstract: >-
+  RETORCH eShopContainers demonstrator: the end-to-end test suite of eShopContainers, a microservices
+  reference application powered by Microsoft, used as a system under test and as a demonstrator of the
+  RETORCH framework. It contains a detached fork of eShopContainers and the Selenium tests and RETORCH
+  orchestration artifacts that run against it.
+authors:
+  - family-names: "Augusto"
+    given-names: "Cristian"
+    orcid: "https://orcid.org/0000-0001-6140-1375"
+  - family-names: "Morán"
+    given-names: "Jesús"
+    orcid: "https://orcid.org/0000-0002-7544-3901"
+  - family-names: "Bertolino"
+    given-names: "Antonia"
+    orcid: "https://orcid.org/0000-0001-8749-1356"
+  - family-names: "De la Riva"
+    given-names: "Claudio"
+    orcid: "https://orcid.org/0000-0001-5592-9683"
+  - family-names: "Tuya"
+    given-names: "Javier"
+    orcid: "https://orcid.org/0000-0002-1091-934X"
+repository-code: "https://github.com/giis-uniovi/retorch-st-eShopContainers"
+url: "https://github.com/giis-uniovi/retorch-st-eShopContainers"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Augusto"
+      given-names: "Cristian"
+      orcid: "https://orcid.org/0000-0001-6140-1375"
+    - family-names: "Morán"
+      given-names: "Jesús"
+      orcid: "https://orcid.org/0000-0002-7544-3901"
+    - family-names: "Bertolino"
+      given-names: "Antonia"
+      orcid: "https://orcid.org/0000-0001-8749-1356"
+    - family-names: "De la Riva"
+      given-names: "Claudio"
+      orcid: "https://orcid.org/0000-0001-5592-9683"
+    - family-names: "Tuya"
+      given-names: "Javier"
+      orcid: "https://orcid.org/0000-0002-1091-934X"
+  doi: "10.1007/s11219-020-09505-2"
+  journal: "Software Quality Journal"
+  month: 3
+  start: 1147
+  end: 1171
+  title: "RETORCH: an approach for resource-aware orchestration of end-to-end test cases"
+  issue: 3
+  volume: 28
+  year: 2020
+references:
+  - type: software
+    title: "RETORCH: Resource-aware End-to-End Test Orchestration Framework"
+    url: "https://github.com/giis-uniovi/retorch"
+    authors:
+      - family-names: "Augusto"
+        given-names: "Cristian"
+      - family-names: "Morán"
+        given-names: "Jesús"
+      - family-names: "Bertolino"
+        given-names: "Antonia"
+      - family-names: "De la Riva"
+        given-names: "Claudio"
+      - family-names: "Tuya"
+        given-names: "Javier"
+  - type: software
+    title: "eShopOnContainers: .NET Microservices Sample Reference Application"
+    url: "https://github.com/dotnet-architecture/eShopOnContainers"
+    license: MIT
+    authors:
+      - name: ".NET Foundation and Contributors"
+keywords:
+  - end-to-end testing
+  - test orchestration
+  - RETORCH
+  - eShopContainers
+  - microservices
+  - Selenium
