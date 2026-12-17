@@ -84,7 +84,7 @@
     "@angular/localize": "^21.2.26",
     "@types/jasmine": "~7.0.0",
     "@types/node": "^26.6.11",
-    "jasmine-core": "^7.0.2",
+    "jasmine-core": "^7.1.0",
     "jasmine-spec-reporter": "7.0.0",
     "karma": "^6.4.3",
     "karma-chrome-launcher": "^3.2.0",
