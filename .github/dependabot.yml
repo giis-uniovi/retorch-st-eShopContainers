@@ -1,4 +1,14 @@
 version: 2
+multi-ecosystem-groups:
+  container-images:
+    schedule:
+      interval: weekly
+      day: "friday"
+      time: "00:40"
+      timezone: "Europe/Madrid"
+    assignees:
+      - "ClaudiodelaRiva"
+
 updates:
   - package-ecosystem: maven
     directory: "/"
@@ -108,6 +118,32 @@ updates:
       # Swagger setup in Services.Common (AuthorizeCheckOperationFilter.cs,
       # CommonExtensions.cs). Stay on 6.x until that code is migrated.
       - dependency-name: "Swashbuckle.AspNetCore*"
+        update-types: ["version-update:semver-major"]
+
+  # Container images: Dockerfile base images (dotnet sdk/aspnet, node, envoy, ELK)
+  # and docker-compose images (rabbitmq, redis, mongo, seq, sql server, envoy).
+  # Schedule/assignee live once in `multi-ecosystem-groups` above; both entries
+  # land in a single weekly "container-images" PR, so the dotnet sdk + aspnet
+  # images always move together.
+  - package-ecosystem: "docker"
+    directories:
+      - "/sut/src/**/*"
+      - "/sut/deploy/**/*"
+    multi-ecosystem-group: "container-images"
+    patterns: ["*"]
+    ignore:
+      # Major image bumps (.NET 10 -> 11, Node 22 -> 24, ...) need a manual
+      # migration, same policy as the .NET NuGet packages below.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "docker-compose"
+    directories:
+      - "/sut/src"   # oldcomposes/ is deprecated: not tracked
+    multi-ecosystem-group: "container-images"
+    patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "npm"
