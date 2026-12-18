@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: redis
-  tag: 4.0.10
+  tag: 4.0.14
   pullPolicy: IfNotPresent
 
 service:

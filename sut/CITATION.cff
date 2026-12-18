@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata. This is a detached fork of the original project."
+title: "eShopOnContainers: .NET Microservices Sample Reference Application"
+type: software
+abstract: >-
+  Sample .NET reference application, powered by Microsoft, based on a simplified microservices
+  architecture and Docker containers. This directory holds the fork used as system under test of the
+  RETORCH eShopContainers demonstrator.
+authors:
+  - name: ".NET Foundation and Contributors"
+repository-code: "https://github.com/dotnet-architecture/eShopOnContainers"
+url: "https://github.com/dotnet-architecture/eShopOnContainers"
+license: MIT
+keywords:
+  - microservices
+  - .NET
+  - Docker
+  - reference application
