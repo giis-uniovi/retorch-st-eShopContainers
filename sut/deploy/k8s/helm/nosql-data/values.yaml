@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: mongo
-  tag: 3.6.5-jessie
+  tag: 3.7.9-jessie
   pullPolicy: IfNotPresent
 
 service:

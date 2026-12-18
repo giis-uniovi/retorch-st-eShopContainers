@@ -1,4 +1,4 @@
-FROM envoyproxy/envoy:v1.11.1
+FROM envoyproxy/envoy:v1.40.2
 
 ARG TAG
 COPY "ApiGateways/Envoy/config/webshopping/envoy.yaml" "/etc/envoy/envoy.yaml"
