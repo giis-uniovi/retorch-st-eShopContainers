@@ -9,7 +9,6 @@ FROM ${NODE_IMAGE} AS node-build
 WORKDIR /web/src
 COPY Web/WebSPA/Client/package.json .
 COPY Web/WebSPA/Client/package-lock.json .
-RUN npm install -g npm@12.2.3
 RUN npm ci --ignore-scripts
 COPY Web/WebSPA/Client .
 RUN npm run build:prod
