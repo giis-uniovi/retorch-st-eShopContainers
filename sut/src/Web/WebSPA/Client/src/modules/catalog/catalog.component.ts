@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription, throwError } from 'rxjs';
 import { catchError }           from 'rxjs/operators';
 
@@ -16,6 +16,7 @@ import { SecurityService }      from '../shared/services/security.service';
   standalone: false,
     selector: 'esh-catalog .esh-catalog .mb-5',
     styleUrls: ['./catalog.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './catalog.component.html'
 })
 export class CatalogComponent implements OnInit {

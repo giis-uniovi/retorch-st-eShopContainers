@@ -166,6 +166,8 @@ updates:
       # release train as well.
       # update-types restricts the group to minor+patch only; major bumps
       # are blocked individually by the ignore rules below.
+      # ngx-toastr 20 only declares Angular 21 as peer: package.json overrides
+      # that peer, so remove the override once ngx-toastr supports Angular 22.
       angular:
         patterns:
           - "@angular/*"
@@ -178,7 +180,7 @@ updates:
           - "minor"
           - "patch"
     ignore:
-      # Angular 21 LTS — block major-version bumps across the whole ecosystem
+      # Angular 22 — block major-version bumps across the whole ecosystem
       - dependency-name: "@angular/*"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@angular-devkit/*"
@@ -187,7 +189,7 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "ngx-toastr"
         update-types: ["version-update:semver-major"]
-      # @angular-devkit/build-angular 21.2.x requires typescript >=5.9 <6.0;
+      # @angular/compiler-cli 22.3.x requires typescript >=6.0 <6.1;
       # only allow patch bumps within that supported range
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]

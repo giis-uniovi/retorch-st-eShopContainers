@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { OrdersService }        from './orders.service';
 import { IOrder }               from '../shared/models/order.model';
 import { ConfigurationService } from '../shared/services/configuration.service';
@@ -10,6 +10,7 @@ import { SignalrService } from '../shared/services/signalr.service';
   standalone: false,
     selector: 'esh-orders .esh-orders .mb-5',
     styleUrls: ['./orders.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './orders.component.html'
 })
 export class OrdersComponent implements OnInit {
