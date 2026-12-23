@@ -1,6 +1,6 @@
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 import { SecurityService } from './shared/services/security.service';
@@ -15,6 +15,7 @@ import { BasketModule } from './basket/basket.module';
   imports: [SharedModule, BasketModule],
     selector: 'esh-app',
     styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './app.component.html'
 })
 export class AppComponent implements OnInit {

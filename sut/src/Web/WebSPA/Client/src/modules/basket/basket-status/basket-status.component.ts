@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription }         from 'rxjs';
 
 import { BasketService }        from '../basket.service';
@@ -10,6 +10,7 @@ import { ConfigurationService }      from '../../shared/services/configuration.s
   standalone: false,
     selector: 'esh-basket-status',
     styleUrls: ['./basket-status.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './basket-status.component.html'
 })
 export class BasketStatusComponent implements OnInit {

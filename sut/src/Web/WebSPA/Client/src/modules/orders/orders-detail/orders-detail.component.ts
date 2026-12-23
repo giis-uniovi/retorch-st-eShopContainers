@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { OrdersService } from '../orders.service';
 import { IOrderDetail } from '../../shared/models/order-detail.model';
 import { ActivatedRoute } from '@angular/router';
@@ -7,6 +7,7 @@ import { ActivatedRoute } from '@angular/router';
   standalone: false,
     selector: 'esh-orders_detail .esh-orders_detail .mb-5',
     styleUrls: ['./orders-detail.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './orders-detail.component.html'
 })
 export class OrdersDetailComponent implements OnInit {

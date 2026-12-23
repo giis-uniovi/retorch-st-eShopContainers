@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 import { SecurityService } from '../../services/security.service';
@@ -8,6 +8,7 @@ import { SignalrService } from '../../services/signalr.service';
   standalone: false,
     selector: 'esh-identity',
     templateUrl: './identity.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./identity.scss']
 })
 export class Identity implements OnInit {
