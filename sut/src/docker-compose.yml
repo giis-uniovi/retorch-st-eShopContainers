@@ -27,7 +27,7 @@ services:
 
   nosqldata:
     container_name: nosqldata_${TJOB_NAME:-default}
-    image: mongo:8.3.17-noble
+    image: mongo:8.3.18-noble
     volumes:
       - eshop-nosqldata:/data/db
     networks:
