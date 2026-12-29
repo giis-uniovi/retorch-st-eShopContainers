@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright (c) Software Engineering Research Group (GIIS), University of Oviedo.
+# All intellectual property rights on this file belong to GIIS.
 # The waitforSUT.sh script waits until the SUT is up: the page at the given URL must contain the text configured in
 # sut-wait-html. It polls every 5 seconds, at most 40 times (sut-wait-interval and
 # sut-wait-limit in retorchCI.properties). If the SUT is not up after that, it stores the container logs, tears the
@@ -19,7 +21,7 @@ while ! curl --insecure -s "$1" | grep -q "<div class=\"esh-catalog-item col-md-
 
   if ((COUNTER >= WAIT_LIMIT)); then
     "$SCRIPTS_FOLDER/printLog.sh" "DEBUG" "$2 set-up" "SUT is down, making a preventive tear-down and storing the logs"
-    "$WORKSPACE/.retorch/scripts/storeContainerLogs.sh" "$2"
+    "$SCRIPTS_FOLDER/storeContainerLogs.sh" "$2"
     # Tearing down the system.
     docker compose -f docker-compose.yml --env-file "$WORKSPACE/.retorch/envfiles/$2.env" --ansi never -p "$2" down --volumes
     exit 1

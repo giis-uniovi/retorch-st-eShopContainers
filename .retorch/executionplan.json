@@ -46,43 +46,43 @@
     "stage" : 1,
     "resources" : [ "basket-api", "eshopUser", "identity-api" ],
     "tests" : [ "OrderingAPITests#getOrderDraftFromNonExistentBasketAPI" ],
-    "predecessors" : [ "tjobf" ]
+    "predecessors" : [ "tjobe" ]
   }, {
     "id" : "tjobi",
     "stage" : 1,
     "resources" : [ "catalog-api", "chrome-browser", "eshopUser", "identity-api", "webmvc" ],
     "tests" : [ "WebMVCLoggedUserTest#loginTestMVC" ],
-    "predecessors" : [ "tjobb" ]
+    "predecessors" : [ "tjobe" ]
   }, {
     "id" : "tjobj",
     "stage" : 1,
     "resources" : [ "catalog-api", "chrome-browser", "eshopUser", "identity-api", "webspa" ],
     "tests" : [ "WebSPALoggedUserTest#loginTestSPA" ],
-    "predecessors" : [ "tjoba" ]
+    "predecessors" : [ "tjobe" ]
   }, {
     "id" : "tjobk",
     "stage" : 1,
     "resources" : [ "identity-api" ],
     "tests" : [ "IdentityAPITests#testGetOpenIdConfiguration" ],
-    "predecessors" : [ "tjobc" ]
+    "predecessors" : [ "tjobe" ]
   }, {
     "id" : "tjobl",
     "stage" : 2,
     "resources" : [ "catalog-api", "chrome-browser", "webspa" ],
     "tests" : [ "WebSPACatalogTests#filterProductsByBrandTypeSPA", "WebSPACatalogTests#testCatalogPaginationSPA" ],
-    "predecessors" : [ "tjobi" ]
+    "predecessors" : [ "tjobg" ]
   }, {
     "id" : "tjobm",
     "stage" : 2,
     "resources" : [ "catalog-api" ],
     "tests" : [ "CatalogAPITests#getCatalogBrandsAPI", "CatalogAPITests#getCatalogItemByIdAPI", "CatalogAPITests#getCatalogItemsAPI", "CatalogAPITests#getCatalogItemsByNameAPI", "CatalogAPITests#getCatalogItemsByTypeAndBrandAPI", "CatalogAPITests#getCatalogTypesAPI" ],
-    "predecessors" : [ "tjobj" ]
+    "predecessors" : [ "tjobg" ]
   }, {
     "id" : "tjobn",
     "stage" : 2,
     "resources" : [ "eshopUser", "identity-api", "ordering-api" ],
     "tests" : [ "OrderingAPITests#getOrdersForUserAPI" ],
-    "predecessors" : [ "tjobh" ]
+    "predecessors" : [ "tjobg" ]
   }, {
     "id" : "tjobo",
     "stage" : 2,
@@ -94,6 +94,6 @@
     "stage" : 2,
     "resources" : [ "eshopUser", "identity-api" ],
     "tests" : [ "IdentityAPITests#testGetCurrentUserInfo", "IdentityAPITests#testGetTokenWithValidCredentials" ],
-    "predecessors" : [ "tjobk" ]
+    "predecessors" : [ "tjobg" ]
   } ]
 }
