@@ -19,7 +19,7 @@ E2E test suite for the [eShopOnContainers](https://github.com/dotnet-architectur
 | ORM | EF Core 10.0.9 |
 | BFF / gateway | YARP 2.3.0; Envoy `v1.11.1` |
 | gRPC | Grpc.AspNetCore 2.51.0 |
-| SPA | **Angular 21 LTS** (21.2.x), Node 26 (`node:26-bookworm`), TypeScript ~5.9, ng-bootstrap 20 (pinned) |
+| SPA | **Angular 22** (22.3.x), Node 26 (`node:26-bookworm`), TypeScript ~6.0, ng-bootstrap 21 |
 | Messaging | RabbitMQ 3 (`rabbitmq:3-management-alpine`); `RabbitMQ.Client` 7.2.1 (async `IChannel` API) + `AspNetCore.HealthChecks.*` 9.0.0 |
 | Data | SQL Server 2019, MongoDB 8, Redis (alpine) |
 | Logging | Seq (`datalust/seq:2025.2`) |
@@ -105,11 +105,11 @@ docker compose -f sut\src\docker-compose.yml -f sut\src\docker-compose.local-ove
 
 - **RabbitMQ.Client / healthcheck coupling**: `RabbitMQ.Client` 7.x replaced sync `IModel` with async `IChannel`. `AspNetCore.HealthChecks.Rabbitmq` must stay >= 9.0 or the healthcheck throws `TypeLoadException: ...IModel` at *runtime* (build passes, deploy fails). Bump together (Dependabot group). See `CommonExtensions.AddDefaultHealthChecks` and `BuildingBlocks/EventBus/EventBusRabbitMQ/*`.
 - **Swashbuckle pinned at 6.x**: 7+ pulls Microsoft.OpenApi 2.x whose `OpenApiSecurityScheme`/`OpenApiReference`/`OpenApiResponse` API breaks `Services.Common` (`AuthorizeCheckOperationFilter.cs`, `CommonExtensions.cs`). Semver-major blocked in Dependabot; keep `Swashbuckle.AspNetCore` + `.Newtonsoft` on the same version.
-- **ng-bootstrap pinned at 20.x**: v21 requires Angular 22 peer, but Angular is pinned to 21 LTS. Semver-major blocked in Dependabot; unlock only when Angular moves to 22.
+- **ngx-toastr peer override**: ngx-toastr 20 only declares Angular 21 as peer, so `Client/package.json` overrides it. Remove the override once ngx-toastr supports Angular 22.
 - **Duende.IdentityServer major bumps** add required `CancellationToken` params to interaction/event/store service methods and renamed `AuthorizationError` → `InteractionError`; touch every controller under `Identity.API/Quickstart/` (pass `HttpContext.RequestAborted`).
 - **WebSPA Node image**: `docker-compose.yml`'s `NODE_IMAGE` build arg overrides the WebSPA Dockerfile `ARG` default — update both when bumping Node.
-- **Angular 21 `type="module"` loading**: HTTP responses during app init run outside Zone.js; components mutating state in `ngOnInit`/subscribe callbacks need `ChangeDetectorRef.detectChanges()` (`catalog`, `basket`, `basket-status`, `orders`, `orders-detail`).
+- **Angular `type="module"` loading**: HTTP responses during app init run outside Zone.js; components mutating state in `ngOnInit`/subscribe callbacks need `ChangeDetectorRef.detectChanges()` (`catalog`, `basket`, `basket-status`, `orders`, `orders-detail`).
 - **`angular.json` `outputPath`** must be the object form `{"base":"../wwwroot","browser":""}` — a plain string nests output under `wwwroot/browser/` and breaks .NET static file serving.
-- **npm CVE handling**: the `overrides` block in `Client/package.json` pins vulnerable transitives (incl. `esbuild >=0.28.1`, `webpack-dev-server >=5.2.4`, `@babel/core >=7.29.6 <8`); `npm audit` is currently clean. On `ERESOLVE` failures from lockfile drift, delete `package-lock.json` and regenerate with a clean `npm install` (Node 26, matching the WebSPA build image).
+- **npm CVE handling**: the `overrides` block in `Client/package.json` pins vulnerable transitives (incl. `esbuild >=0.28.1`, `webpack-dev-server >=5.2.4`, `@babel/core >=7.29.6 <8`); `npm audit` only reports `terser`, pinned by `@angular-devkit/build-angular`. On `ERESOLVE` failures from lockfile drift, delete `package-lock.json` and regenerate with a clean `npm install` (Node 26, matching the WebSPA build image).
 - **No `yarn.lock`**: deliberately deleted (build uses npm only). Do not reintroduce — GitHub scans any lockfile and a stale one generated ~80 phantom Dependabot alerts.
 - **Dependabot** (`.github/dependabot.yml`): semver-major blocked for `Microsoft.AspNetCore/EntityFrameworkCore/Extensions/NET.*`, `System.*`, `Swashbuckle.AspNetCore*`, `@angular/*`, `@angular-devkit/*`, `@ng-bootstrap/ng-bootstrap` (+ typescript minor); groups keep Duende+IdentityModel and RabbitMQ.Client+HealthChecks.Rabbitmq in lock-step; the `angular` npm group bundles `@angular/*` + `@angular-devkit/*` together (core packages use exact sibling peer deps — a partial bump causes ERESOLVE).

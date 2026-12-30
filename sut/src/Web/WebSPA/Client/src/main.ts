@@ -1,6 +1,6 @@
 import { enableProdMode, importProvidersFrom } from '@angular/core';
 import { bootstrapApplication, BrowserModule } from '@angular/platform-browser';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { ToastrModule } from 'ngx-toastr';
 
 import { AppComponent } from './modules/app.component';
@@ -28,6 +28,6 @@ bootstrapApplication(AppComponent, {
       BasketModule
     ),
     AppService,
-    provideHttpClient()
+    provideHttpClient(withXhr())
   ]
 });

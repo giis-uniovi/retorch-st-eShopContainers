@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
   standalone: false,
     selector: 'esh-orders_new .esh-orders_new .mb-5',
     styleUrls: ['./orders-new.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './orders-new.component.html'
 })
 export class OrdersNewComponent {

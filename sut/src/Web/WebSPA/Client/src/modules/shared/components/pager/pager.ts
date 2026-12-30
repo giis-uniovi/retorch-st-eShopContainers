@@ -1,4 +1,4 @@
-import { Component, OnChanges, Output, Input, EventEmitter } from '@angular/core';
+import { Component, OnChanges, Output, Input, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 import { IPager } from '../../models/pager.model';
 
@@ -6,6 +6,7 @@ import { IPager } from '../../models/pager.model';
   standalone: false,
     selector: 'esh-pager',
     templateUrl: './pager.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./pager.scss']
 })
 export class Pager implements OnChanges {
